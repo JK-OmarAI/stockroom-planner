@@ -1,0 +1,9 @@
+node_modules/
+.env*
+.DS_Store
+local/
+exports/
+*.log
+*.csv
+!examples/*.csv
+*.private.json

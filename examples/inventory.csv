@@ -1,0 +1,10 @@
+sku,warehouse,on_hand,inbound,arrival_day,lead_days,pack,unit_cost,w1,w2,w3,w4
+Tote 04,Cairo,46,80,12,9,12,11.50,42,56,63,70
+Crossbody 07,Alexandria,124,50,5,14,8,14.00,62,78,80,88
+Wallet 12,Cairo,162,0,0,7,24,6.30,56,59,66,60
+Tote 04,Alexandria,190,0,0,9,12,11.50,31,30,32,42
+Weekender 02,Cairo,18,0,0,10,6,24.00,22,28,32,31
+Belt 08,Giza,365,0,0,12,16,7.90,43,42,57,59
+Pouch 09,Giza,73,24,3,6,12,4.25,19,21,18,26
+Sling 11,Cairo,88,60,9,15,10,17.25,42,48,53,49
+Keycase 10,Giza,25,0,0,7,12,3.50,0,0,0,0

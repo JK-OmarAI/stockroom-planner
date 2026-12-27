@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>JK · Operations</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script defer src="csv.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="demo.js"></script>
+<script defer src="app.js"></script>
+<script defer src="detail.js"></script>
+</head>
+<body>
+<header><nav><b class="brand"><span>JK</span> / <strong id="brand"></strong></b><div class="actions">
+<button id="reset">Reset demo</button><button id="import">Import CSV</button>
+<button class="primary" id="export">Export CSV ↓</button></div></nav></header>
+<main>
+<div class="intro"><div><div class="kicker" id="chapter"></div><h1 id="title"></h1></div>
+<span class="badge" id="source">Synthetic sample</span></div>
+<form id="settings"></form>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="stats" aria-label="Overview"></section>
+<div class="split">
+<section class="panel" id="list">
+<div class="tools"><h2 id="collection"></h2>
+<input aria-label="Search" type="search" id="search" placeholder="Search">
+<select id="filter" aria-label="Filter by status"></select></div>
+<div class="scroll" tabindex="0" aria-label="Results"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="count"></span><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div>
+</section>
+<aside class="panel" id="detail" aria-label="Selected item" tabindex="-1"></aside>
+</div>
+<footer><span>JK / BLACKWALL</span><span>Offline workspace · Data stays in this tab</span><a href="README.md">Field guide ↗</a></footer>
+</main>
+<dialog id="dialog"><form id="uploader">
+<h2>Load your data</h2><p>UTF-8 CSV · 2 MB and 5,000 records per file. Use the same headers as the sample.</p>
+<div id="inputs"></div><p id="error" role="alert"></p>
+<div class="actions"><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Validate &amp; load</button></div>
+</form></dialog>
+</body></html>
