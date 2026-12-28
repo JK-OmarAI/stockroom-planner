@@ -12,6 +12,20 @@ A buyer has a fixed budget, orders due at different warehouses and a shipment ar
 2. Change the budget from $10,000 to $0 and recalculate. Requested units stay visible. All funded quantities fall to zero.
 3. Try a 25% demand increase. Compare the solid planned balance against the dashed existing balance. Use **Export CSV** for the complete plan, including unfunded units.
 
+<!-- BW-VA1 -->
+## Workflow map
+
+An early shortage takes priority over a budget gap. A funded order may still arrive too late.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/visual-architecture/workflow-dark.png">
+  <img src="docs/visual-architecture/workflow-light.png" alt="Stockroom Planner · Inventory CSV → Forecast demand → Fund cartons → Purchase plan" width="100%">
+</picture>
+
+[Light SVG](docs/visual-architecture/workflow-light.svg) · [Dark SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
+
+<!-- /BW-VA1 -->
+
 ## How the plan works
 
 - Each SKU and warehouse form a distinct stock line. Weekly unit sales run from oldest to newest. The daily rate is `(w1 + 2*w2 + 3*w3 + 4*w4) / 70`, multiplied by the scenario demand factor. This weighted baseline assumes steady future demand.

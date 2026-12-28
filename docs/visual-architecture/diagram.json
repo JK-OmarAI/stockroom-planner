@@ -1,0 +1,187 @@
+{
+  "title": "Stockroom Planner",
+  "context": "OFFLINE  /  CARTON PLANNING",
+  "summary": "An early shortage takes priority over a budget gap. A funded order may still arrive too late.",
+  "references": {
+    "1": {
+      "title": "Input validation",
+      "spans": [
+        {
+          "file": "app.js",
+          "start": 40,
+          "end": 47
+        },
+        {
+          "file": "app.js",
+          "start": 113,
+          "end": 128
+        },
+        {
+          "file": "engine.js",
+          "start": 4,
+          "end": 18
+        }
+      ]
+    },
+    "2": {
+      "title": "Demand",
+      "spans": [
+        {
+          "file": "engine.js",
+          "start": 18,
+          "end": 38
+        }
+      ]
+    },
+    "3": {
+      "title": "Allocation",
+      "spans": [
+        {
+          "file": "engine.js",
+          "start": 39,
+          "end": 48
+        }
+      ]
+    },
+    "4": {
+      "title": "Export",
+      "spans": [
+        {
+          "file": "engine.js",
+          "start": 50,
+          "end": 57
+        },
+        {
+          "file": "app.js",
+          "start": 113,
+          "end": 130
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "icon": "grid",
+      "label": "Inventory CSV",
+      "detail": "SKU and warehouse",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "icon": "chart",
+      "label": "Forecast demand",
+      "detail": "Weight four weeks",
+      "sources": [
+        "2"
+      ]
+    },
+    {
+      "icon": "box",
+      "label": "Fund cartons",
+      "detail": "Order by urgency",
+      "sources": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "icon": "text",
+      "label": "Purchase plan",
+      "detail": "Export CSV",
+      "sources": [
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "branches": [
+    {
+      "parent": 0,
+      "condition": "Invalid row",
+      "icon": "stop",
+      "label": "Show error",
+      "detail": "Keep prior results",
+      "sources": [
+        "1"
+      ]
+    },
+    {
+      "parent": 1,
+      "condition": "Early shortage",
+      "icon": "clock",
+      "label": "Expedite",
+      "detail": "Before lead time",
+      "sources": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "parent": 2,
+      "condition": "Short on cash",
+      "icon": "alert",
+      "label": "Budget gap",
+      "detail": "Cartons unfunded",
+      "sources": [
+        "3"
+      ]
+    },
+    {
+      "parent": 3,
+      "condition": "Fully funded, safe",
+      "icon": "review",
+      "label": "Reorder or covered",
+      "detail": "Check units needed",
+      "sources": [
+        "3"
+      ]
+    }
+  ],
+  "routes": [],
+  "architecture": [],
+  "social": {
+    "icon": "box",
+    "title": [
+      "Which cartons",
+      "should we buy?"
+    ],
+    "items": [
+      {
+        "icon": "grid",
+        "label": "Read stock and sales",
+        "detail": "Weigh four weeks of demand.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "clock",
+        "label": "Spot early shortages",
+        "detail": "Compare stock with incoming shipments.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "box",
+        "label": "Allocate the budget",
+        "detail": "Fund whole cartons in urgency order.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ]
+  },
+  "revision": "62a7c42335868efa76b2021c98efa860dc5a1069",
+  "visibility": "Public"
+}
